@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - 1. 적립 정상 동작</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>1. 적립 정상 동작</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.example.point.integration.html">com.example.point.integration</a> &gt; PointSystemTest$EarnTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">5</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.133s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Method name</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">1-4. 1회 최대 적립 초과 - 예외 발생</td>
+<td class="success">earn_exceedMaxPerOnce_throws()</td>
+<td class="success">0.016s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">1-5. 멱등성 - 동일 idempotencyKey 재요청 시 중복 적립 안 됨</td>
+<td class="success">earn_idempotency()</td>
+<td class="success">0.041s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">1-2. 수기 지급 적립 - type이 MANUAL</td>
+<td class="success">earn_manual()</td>
+<td class="success">0.030s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">1-3. 복수 적립 - 잔액 누적 확인</td>
+<td class="success">earn_multiple_accumulated()</td>
+<td class="success">0.035s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">1-1. 일반 적립 - 잔액 증가 및 lot 생성 확인</td>
+<td class="success">earn_success()</td>
+<td class="success">0.011s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>2026-04-19T16:09:20.822+09:00  INFO 18188 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.point.integration.PointSystemTest$EarnTest]: EarnTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-04-19T16:09:20.823+09:00  INFO 18188 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.point.PointApplication for test class com.example.point.integration.PointSystemTest$EarnTest
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.853+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-312344b1-2c66-4a7d-9624-b3bfc8883bd2, lotKey=0BB2FA14A15A, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.879+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-58000774-85d5-4045-a54a-ef1809578fb2, lotKey=41DE452FE33A, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+2026-04-19T16:09:20.892+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 멱등 요청 감지. idempotencyKey=968025a0-7c31-459e-8d90-f095d00814e5
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.922+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-bf3b12e6-2336-4fa7-8ae7-357e6c875008, lotKey=CEFEB47011A5, amount=500, type=MANUAL
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.955+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-49133d86-0e38-4704-b351-50e86f065c56, lotKey=D24BD7F41213, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.965+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-49133d86-0e38-4704-b351-50e86f065c56, lotKey=740599FDC90D, amount=2000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.973+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-49133d86-0e38-4704-b351-50e86f065c56, lotKey=994B451D7C6F, amount=500, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.7</a> at 2026. 4. 19. 오후 4:09:22</p>
+</div>
+</div>
+</body>
+</html>

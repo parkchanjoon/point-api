@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="1. 적립 정상 동작" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-19T07:09:20" hostname="PCJ" time="0.149">
+  <properties/>
+  <testcase name="1-4. 1회 최대 적립 초과 - 예외 발생" classname="com.example.point.integration.PointSystemTest$EarnTest" time="0.016"/>
+  <testcase name="1-1. 일반 적립 - 잔액 증가 및 lot 생성 확인" classname="com.example.point.integration.PointSystemTest$EarnTest" time="0.011"/>
+  <testcase name="1-5. 멱등성 - 동일 idempotencyKey 재요청 시 중복 적립 안 됨" classname="com.example.point.integration.PointSystemTest$EarnTest" time="0.041"/>
+  <testcase name="1-2. 수기 지급 적립 - type이 MANUAL" classname="com.example.point.integration.PointSystemTest$EarnTest" time="0.03"/>
+  <testcase name="1-3. 복수 적립 - 잔액 누적 확인" classname="com.example.point.integration.PointSystemTest$EarnTest" time="0.035"/>
+  <system-out><![CDATA[2026-04-19T16:09:20.822+09:00  INFO 18188 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.point.integration.PointSystemTest$EarnTest]: EarnTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-04-19T16:09:20.823+09:00  INFO 18188 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.point.PointApplication for test class com.example.point.integration.PointSystemTest$EarnTest
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.853+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-312344b1-2c66-4a7d-9624-b3bfc8883bd2, lotKey=0BB2FA14A15A, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.879+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-58000774-85d5-4045-a54a-ef1809578fb2, lotKey=41DE452FE33A, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+2026-04-19T16:09:20.892+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 멱등 요청 감지. idempotencyKey=968025a0-7c31-459e-8d90-f095d00814e5
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.922+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-bf3b12e6-2336-4fa7-8ae7-357e6c875008, lotKey=CEFEB47011A5, amount=500, type=MANUAL
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.955+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-49133d86-0e38-4704-b351-50e86f065c56, lotKey=D24BD7F41213, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.965+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-49133d86-0e38-4704-b351-50e86f065c56, lotKey=740599FDC90D, amount=2000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.973+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-49133d86-0e38-4704-b351-50e86f065c56, lotKey=994B451D7C6F, amount=500, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

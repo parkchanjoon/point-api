@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="적립" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-04-19T07:09:21" hostname="PCJ" time="0.086">
+  <properties/>
+  <testcase name="만료일 범위 초과 - 예외" classname="com.example.point.service.EarnServiceTest$Earn" time="0.006"/>
+  <testcase name="1회 최대 초과 - 예외" classname="com.example.point.service.EarnServiceTest$Earn" time="0.01"/>
+  <testcase name="정상 적립 - 지갑 잔액 증가, lot 생성" classname="com.example.point.service.EarnServiceTest$Earn" time="0.007"/>
+  <testcase name="최대 보유 포인트 초과 - 예외" classname="com.example.point.service.EarnServiceTest$Earn" time="0.009"/>
+  <testcase name="멱등성 - 동일 키 재요청 시 기존 결과 반환" classname="com.example.point.service.EarnServiceTest$Earn" time="0.008"/>
+  <testcase name="수기 지급 - type이 MANUAL" classname="com.example.point.service.EarnServiceTest$Earn" time="0.024"/>
+  <system-out><![CDATA[2026-04-19T16:09:22.018+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=user1, lotKey=TESTLOTKEY01, amount=1000, type=SYSTEM
+2026-04-19T16:09:22.039+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 멱등 요청 감지. idempotencyKey=ikey-005
+2026-04-19T16:09:22.066+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=user1, lotKey=TESTLOTKEY01, amount=500, type=MANUAL
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

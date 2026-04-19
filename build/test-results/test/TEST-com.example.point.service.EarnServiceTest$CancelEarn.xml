@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="적립 취소" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-19T07:09:20" hostname="PCJ" time="0.988">
+  <properties/>
+  <testcase name="정상 취소 - 미사용 lot 취소" classname="com.example.point.service.EarnServiceTest$CancelEarn" time="0.91"/>
+  <testcase name="일부 사용된 lot - 취소 불가 예외" classname="com.example.point.service.EarnServiceTest$CancelEarn" time="0.048"/>
+  <testcase name="이미 취소된 lot - 멱등 처리" classname="com.example.point.service.EarnServiceTest$CancelEarn" time="0.02"/>
+  <system-out><![CDATA[2026-04-19T16:09:21.886+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [cancelEarn] 적립취소 완료. lotKey=KEY-A, amount=1000
+2026-04-19T16:09:21.958+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [cancelEarn] 멱등 요청 감지. idempotencyKey=cikey-3
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

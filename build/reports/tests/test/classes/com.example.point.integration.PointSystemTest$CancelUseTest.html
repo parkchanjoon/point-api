@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - 4. 사용 취소</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>4. 사용 취소</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.example.point.integration.html">com.example.point.integration</a> &gt; PointSystemTest$CancelUseTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">4</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.221s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Method name</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">4-3. 취소 금액 초과 - 예외 발생</td>
+<td class="success">cancelUse_exceedAmount_throws()</td>
+<td class="success">0.033s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">4-1. 전체 취소 - 잔액 복구 확인</td>
+<td class="success">cancelUse_full()</td>
+<td class="success">0.041s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">4-4. 멱등성 - 동일 idempotencyKey 재요청 시 중복 처리 안 됨</td>
+<td class="success">cancelUse_idempotency()</td>
+<td class="success">0.068s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">4-2. 부분 취소 - 취소 가능 잔여 금액 감소</td>
+<td class="success">cancelUse_partial()</td>
+<td class="success">0.079s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>2026-04-19T16:09:20.236+09:00  INFO 18188 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.point.integration.PointSystemTest$CancelUseTest]: CancelUseTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-04-19T16:09:20.238+09:00  INFO 18188 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.point.PointApplication for test class com.example.point.integration.PointSystemTest$CancelUseTest
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.297+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-222e6936-518c-4149-a67d-ec26b502c3d9, lotKey=ACF1C42131A0, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.user_id=? 
+        and pl1_0.status='ACTIVE' 
+        and pl1_0.expired_at&gt;localtimestamp 
+    order by
+        case pl1_0.type 
+            when 'MANUAL' 
+                then 0 
+            else 1 
+        end,
+        pl1_0.expired_at
+Hibernate: 
+    insert 
+    into
+        point_usage
+        (cancel_idempotency_key, cancelled_amount, created_at, idempotency_key, order_no, total_amount, usage_key, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.304+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] lot차감. lotKey=ACF1C42131A0, toUse=1000, lotRemaining=0
+2026-04-19T16:09:20.304+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] 사용 완료. userId=test-user-222e6936-518c-4149-a67d-ec26b502c3d9, usageKey=USE-F3493FD3, orderNo=ORDER-002, amount=1000
+Hibernate: 
+    insert 
+    into
+        point_usage_detail
+        (cancelled_amount, lot_key, usage_key, used_amount, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.cancel_idempotency_key=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        d1_0.usage_key,
+        d1_0.id,
+        d1_0.cancelled_amount,
+        d1_0.lot_key,
+        d1_0.used_amount,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    join
+        point_usage_detail d1_0 
+            on pu1_0.usage_key=d1_0.usage_key 
+    where
+        pu1_0.usage_key=?
+Hibernate: 
+    select
+        pud1_0.id,
+        pud1_0.cancelled_amount,
+        pud1_0.lot_key,
+        pud1_0.usage_key,
+        pud1_0.used_amount 
+    from
+        point_usage_detail pud1_0 
+    where
+        pud1_0.usage_key=? 
+        and pud1_0.used_amount&gt;pud1_0.cancelled_amount 
+    order by
+        pud1_0.id desc
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.lot_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+2026-04-19T16:09:20.315+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 포인트 복구. lotKey=ACF1C42131A0, amount=600
+2026-04-19T16:09:20.315+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 사용취소 완료. usageKey=USE-F3493FD3, cancelAmount=600
+Hibernate: 
+    update
+        point_usage_detail 
+    set
+        cancelled_amount=?,
+        lot_key=?,
+        usage_key=?,
+        used_amount=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_usage 
+    set
+        cancel_idempotency_key=?,
+        cancelled_amount=?,
+        created_at=?,
+        idempotency_key=?,
+        order_no=?,
+        total_amount=?,
+        usage_key=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.354+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-a4f45ea9-16d7-435b-bfae-22eb93e3e108, lotKey=0B8ECE2265BB, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.user_id=? 
+        and pl1_0.status='ACTIVE' 
+        and pl1_0.expired_at&gt;localtimestamp 
+    order by
+        case pl1_0.type 
+            when 'MANUAL' 
+                then 0 
+            else 1 
+        end,
+        pl1_0.expired_at
+Hibernate: 
+    insert 
+    into
+        point_usage
+        (cancel_idempotency_key, cancelled_amount, created_at, idempotency_key, order_no, total_amount, usage_key, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.361+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] lot차감. lotKey=0B8ECE2265BB, toUse=1000, lotRemaining=0
+2026-04-19T16:09:20.361+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] 사용 완료. userId=test-user-a4f45ea9-16d7-435b-bfae-22eb93e3e108, usageKey=USE-408F1D90, orderNo=ORDER-004, amount=1000
+Hibernate: 
+    insert 
+    into
+        point_usage_detail
+        (cancelled_amount, lot_key, usage_key, used_amount, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.cancel_idempotency_key=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        d1_0.usage_key,
+        d1_0.id,
+        d1_0.cancelled_amount,
+        d1_0.lot_key,
+        d1_0.used_amount,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    join
+        point_usage_detail d1_0 
+            on pu1_0.usage_key=d1_0.usage_key 
+    where
+        pu1_0.usage_key=?
+Hibernate: 
+    select
+        pud1_0.id,
+        pud1_0.cancelled_amount,
+        pud1_0.lot_key,
+        pud1_0.usage_key,
+        pud1_0.used_amount 
+    from
+        point_usage_detail pud1_0 
+    where
+        pud1_0.usage_key=? 
+        and pud1_0.used_amount&gt;pud1_0.cancelled_amount 
+    order by
+        pud1_0.id desc
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.lot_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+2026-04-19T16:09:20.371+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 포인트 복구. lotKey=0B8ECE2265BB, amount=500
+2026-04-19T16:09:20.371+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 사용취소 완료. usageKey=USE-408F1D90, cancelAmount=500
+Hibernate: 
+    update
+        point_usage_detail 
+    set
+        cancelled_amount=?,
+        lot_key=?,
+        usage_key=?,
+        used_amount=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_usage 
+    set
+        cancel_idempotency_key=?,
+        cancelled_amount=?,
+        created_at=?,
+        idempotency_key=?,
+        order_no=?,
+        total_amount=?,
+        usage_key=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.cancel_idempotency_key=?
+2026-04-19T16:09:20.377+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 멱등 요청 감지. idempotencyKey=1aa12510-981f-4395-b4ad-ada214222c1f
+Hibernate: 
+    select
+        pud1_0.id,
+        pud1_0.cancelled_amount,
+        pud1_0.lot_key,
+        pud1_0.usage_key,
+        pud1_0.used_amount 
+    from
+        point_usage_detail pud1_0 
+    where
+        pud1_0.usage_key=? 
+    order by
+        pud1_0.id desc
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        d1_0.usage_key,
+        d1_0.id,
+        d1_0.cancelled_amount,
+        d1_0.lot_key,
+        d1_0.used_amount,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    join
+        point_usage_detail d1_0 
+            on pu1_0.usage_key=d1_0.usage_key 
+    where
+        pu1_0.usage_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.412+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-5793e48a-1fff-407f-92e3-f20c3d4b801a, lotKey=FF6C3D5187B1, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.user_id=? 
+        and pl1_0.status='ACTIVE' 
+        and pl1_0.expired_at&gt;localtimestamp 
+    order by
+        case pl1_0.type 
+            when 'MANUAL' 
+                then 0 
+            else 1 
+        end,
+        pl1_0.expired_at
+Hibernate: 
+    insert 
+    into
+        point_usage
+        (cancel_idempotency_key, cancelled_amount, created_at, idempotency_key, order_no, total_amount, usage_key, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.418+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] lot차감. lotKey=FF6C3D5187B1, toUse=1000, lotRemaining=0
+2026-04-19T16:09:20.419+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] 사용 완료. userId=test-user-5793e48a-1fff-407f-92e3-f20c3d4b801a, usageKey=USE-CD23A4F4, orderNo=ORDER-003, amount=1000
+Hibernate: 
+    insert 
+    into
+        point_usage_detail
+        (cancelled_amount, lot_key, usage_key, used_amount, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.cancel_idempotency_key=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        d1_0.usage_key,
+        d1_0.id,
+        d1_0.cancelled_amount,
+        d1_0.lot_key,
+        d1_0.used_amount,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    join
+        point_usage_detail d1_0 
+            on pu1_0.usage_key=d1_0.usage_key 
+    where
+        pu1_0.usage_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    insert 
+    into
+        point_wallet
+        (total_balance, user_id, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    insert 
+    into
+        point_lot
+        (cancel_idempotency_key, created_at, expired_at, idempotency_key, lot_key, origin_lot_key, original_amount, remaining_amount, status, type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.441+09:00  INFO 18188 --- [    Test worker] com.example.point.service.EarnService    : [earn] 적립 완료. userId=test-user-79af120a-90a6-4479-96a4-99b2a6ee3c27, lotKey=5392DECCC498, amount=1000, type=SYSTEM
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.idempotency_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.user_id=? 
+        and pl1_0.status='ACTIVE' 
+        and pl1_0.expired_at&gt;localtimestamp 
+    order by
+        case pl1_0.type 
+            when 'MANUAL' 
+                then 0 
+            else 1 
+        end,
+        pl1_0.expired_at
+Hibernate: 
+    insert 
+    into
+        point_usage
+        (cancel_idempotency_key, cancelled_amount, created_at, idempotency_key, order_no, total_amount, usage_key, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-04-19T16:09:20.450+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] lot차감. lotKey=5392DECCC498, toUse=1000, lotRemaining=0
+2026-04-19T16:09:20.450+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [use] 사용 완료. userId=test-user-79af120a-90a6-4479-96a4-99b2a6ee3c27, usageKey=USE-4D10A242, orderNo=ORDER-001, amount=1000
+Hibernate: 
+    insert 
+    into
+        point_usage_detail
+        (cancelled_amount, lot_key, usage_key, used_amount, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    where
+        pu1_0.cancel_idempotency_key=?
+Hibernate: 
+    select
+        pu1_0.id,
+        pu1_0.cancel_idempotency_key,
+        pu1_0.cancelled_amount,
+        pu1_0.created_at,
+        pu1_0.usage_key,
+        d1_0.usage_key,
+        d1_0.id,
+        d1_0.cancelled_amount,
+        d1_0.lot_key,
+        d1_0.used_amount,
+        pu1_0.idempotency_key,
+        pu1_0.order_no,
+        pu1_0.total_amount,
+        pu1_0.user_id 
+    from
+        point_usage pu1_0 
+    join
+        point_usage_detail d1_0 
+            on pu1_0.usage_key=d1_0.usage_key 
+    where
+        pu1_0.usage_key=?
+Hibernate: 
+    select
+        pud1_0.id,
+        pud1_0.cancelled_amount,
+        pud1_0.lot_key,
+        pud1_0.usage_key,
+        pud1_0.used_amount 
+    from
+        point_usage_detail pud1_0 
+    where
+        pud1_0.usage_key=? 
+        and pud1_0.used_amount&gt;pud1_0.cancelled_amount 
+    order by
+        pud1_0.id desc
+Hibernate: 
+    select
+        pl1_0.id,
+        pl1_0.cancel_idempotency_key,
+        pl1_0.created_at,
+        pl1_0.expired_at,
+        pl1_0.idempotency_key,
+        pl1_0.lot_key,
+        pl1_0.origin_lot_key,
+        pl1_0.original_amount,
+        pl1_0.remaining_amount,
+        pl1_0.status,
+        pl1_0.type,
+        pl1_0.user_id 
+    from
+        point_lot pl1_0 
+    where
+        pl1_0.lot_key=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=? for update
+2026-04-19T16:09:20.464+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 포인트 복구. lotKey=5392DECCC498, amount=1000
+2026-04-19T16:09:20.464+09:00  INFO 18188 --- [    Test worker] com.example.point.service.UseService     : [cancelUse] 사용취소 완료. usageKey=USE-4D10A242, cancelAmount=1000
+Hibernate: 
+    update
+        point_usage_detail 
+    set
+        cancelled_amount=?,
+        lot_key=?,
+        usage_key=?,
+        used_amount=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_usage 
+    set
+        cancel_idempotency_key=?,
+        cancelled_amount=?,
+        created_at=?,
+        idempotency_key=?,
+        order_no=?,
+        total_amount=?,
+        usage_key=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_lot 
+    set
+        cancel_idempotency_key=?,
+        created_at=?,
+        expired_at=?,
+        idempotency_key=?,
+        lot_key=?,
+        origin_lot_key=?,
+        original_amount=?,
+        remaining_amount=?,
+        status=?,
+        type=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        point_wallet 
+    set
+        total_balance=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        pw1_0.id,
+        pw1_0.total_balance,
+        pw1_0.user_id 
+    from
+        point_wallet pw1_0 
+    where
+        pw1_0.user_id=?
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.7</a> at 2026. 4. 19. 오후 4:09:22</p>
+</div>
+</div>
+</body>
+</html>

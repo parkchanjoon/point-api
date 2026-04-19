@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pointdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 100
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# 포인트 설정 (하드코딩 금지 - 여기서 제어)
+point:
+  config:
+    max-earn-per-once: 100000       # 1회 최대 적립 포인트
+    max-balance-per-user: 100000   # 개인 최대 보유 포인트
+    default-expire-days: 365        # 기본 만료일 (일)
+    min-expire-days: 1              # 최소 만료일
+    max-expire-days: 1824           # 최대 만료일 (5년 미만 = 4년 364일)
